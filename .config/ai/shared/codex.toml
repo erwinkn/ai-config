@@ -37,7 +37,6 @@ browser_use = false
 browser_use_external = false
 browser_use_full_cdp_access = false
 in_app_browser = false
-multi_agent = true
 personality = true
 plugins = true
 realtime_conversation = true
