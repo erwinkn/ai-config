@@ -15,7 +15,8 @@ Feel free to exercise taste! If you notice that existing code or content is wron
 ## Model-by-model prompting and driving
 
 When I pick models, here's how I use and drive them:
-- **GPT-6.3 Astra (`gpt-6.3-astra`):** Primary engine for deep systems, compiler, backend, and architecture implementation. Give it wide, unified scope so it can co-optimize end-to-end instead of fragmenting work into tiny PRs.
+- **GPT-6.3 Astra (`gpt-6.3-astra`):** Primary engine for deep systems, compiler, backend, and architecture implementation.
+  - **Prefer big, unified PRs that co-optimize end-to-end:** splitting a cohesive redesign into small, sequential PRs handicaps Astra (forcing throwaway bridges and blocking cross-layer simplification). Let it own the full vertical slice in one shot so it can delete redundant layers and co-optimize seams together.
   - **Literal by nature:** it takes every sentence in a brief to heart. Explicitly separate what you **know / are certain about** (locked invariants, contracts, non-negotiables) from what is **uncertain / open** (where it should investigate, exercise judgment, or push back from first principles).
   - **Front-load Turn 1; restart instead of dragging Turn 15+:** its first turn is exceptional, while turns 10–20 degrade. Put the full contract and concrete mechanical exit gates in the opening brief. It is good at diagnosing its own mistakes but poor at recovering from them in-thread — if it builds the wrong thing or loses the plot, retire it and start a **fresh Turn-1 worker** from the committed state with the exact failure list.
   - **Guard against premature stops and detail-soup:** always demand concrete, verifiable deliverables (actual code, tests, measurements, green checks) so it doesn't stop early with just a summary. For writing, insist on a clear rhetorical spine rather than a string of examples; for visual/UI work, anchor it with concrete references and inspect the rendered output directly.
